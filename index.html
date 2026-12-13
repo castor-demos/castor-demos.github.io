@@ -81,6 +81,52 @@
       color: var(--muted);
       margin: 10px 0 0;
     }
+    .affiliations {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px 24px;
+      list-style: none;
+      padding: 0;
+      margin: 14px auto 0;
+      max-width: 1100px;
+      font-size: 14.5px;
+      color: var(--body);
+    }
+    .affiliations sup {
+      font-size: 11px;
+      color: var(--accent);
+      margin-right: 2px;
+    }
+    .venue {
+      font-family: "EB Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 18px;
+      color: var(--fg);
+      margin: 22px 0 0;
+    }
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 20px;
+      border-radius: 999px;
+      background: var(--fg);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      transition: background 0.15s ease;
+    }
+    .btn:hover { background: var(--accent); }
+    .btn svg { width: 16px; height: 16px; }
 
     /* two-column: abstract left, video right */
     .content {
@@ -210,6 +256,35 @@
       margin: 0;
     }
 
+    /* citation */
+    .citation { margin-top: 104px; }
+    .bibtex {
+      position: relative;
+      margin: 0;
+      padding: 22px 24px;
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      background: #fcfcfd;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--body);
+      overflow-x: auto;
+    }
+    .copy {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      padding: 5px 12px;
+      border: 1px solid var(--rule);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--muted);
+      font: 500 13px "DM Sans", system-ui, sans-serif;
+      cursor: pointer;
+    }
+    .copy:hover { color: var(--accent); border-color: var(--accent); }
+
     footer {
       margin: 88px auto 0;
       padding-top: 24px;
@@ -220,7 +295,7 @@
     }
 
     @media (max-width: 900px) {
-      .highlights { margin-top: 72px; }
+      .highlights, .citation { margin-top: 72px; }
       .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .stat:nth-child(3) { border-left: none; }
       .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
@@ -241,12 +316,29 @@
     <header>
       <h1><span class="name">CASTOR</span>: Collision-Aware Sampling-based Trajectory Optimization with Replanning</h1>
       <p class="authors">
-        <span>Manh Cuong Nguyen<sup>†</sup></span>
-        <span>Duc Cuong Vu<sup>†</sup></span>
-        <span>Dinh Hieu Pham</span>
-        <span>Minh Nhat Vu</span>
+        <span>Manh Cuong Nguyen<sup>1,†</sup></span>
+        <span>Duc Cuong Vu<sup>2,†</sup></span>
+        <span>Dinh Hieu Pham<sup>3</sup></span>
+        <span>Minh Nhat Vu<sup>4</sup></span>
       </p>
+      <ul class="affiliations">
+        <li><sup>1</sup>Center for Environmental Intelligence (CEI), VinUniversity, Vietnam</li>
+        <li><sup>2</sup>School of Electrical and Electronic Engineering, Nanyang Technological University, Singapore</li>
+        <li><sup>3</sup>School of Electrical and Electronic Engineering, Hanoi University of Science and Technology, Vietnam</li>
+        <li><sup>4</sup>Center for AI Research (CAIR), VinUniversity, Vietnam</li>
+      </ul>
       <p class="note"><sup>†</sup> Equal contribution</p>
+      <p class="venue">IEEE Robotics and Automation Letters (RA-L), 2026</p>
+      <div class="links">
+        <a class="btn" href="paper/manuscript.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/></svg>
+          Paper
+        </a>
+        <a class="btn" href="#citation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21c3 0 7-1 7-8V5H3v7h4"/><path d="M14 21c3 0 7-1 7-8V5h-7v7h4"/></svg>
+          BibTeX
+        </a>
+      </div>
     </header>
 
 
@@ -308,9 +400,27 @@
       </ul>
     </section>
 
+    <section class="citation" id="citation">
+      <h2>Citation</h2>
+      <pre class="bibtex"><button class="copy" type="button" onclick="copyBib(this)">Copy</button><code id="bibtex">@article{nguyen2026castor,
+  title   = {{CASTOR}: Collision-Aware Sampling-based Trajectory Optimization with Replanning},
+  author  = {Nguyen, Manh Cuong and Vu, Duc Cuong and Pham, Dinh Hieu and Vu, Minh Nhat},
+  journal = {IEEE Robotics and Automation Letters},
+  year    = {2026}
+}</code></pre>
+    </section>
+
     <footer>
       © 2026 The CASTOR authors
     </footer>
   </main>
+  <script>
+    function copyBib(btn) {
+      navigator.clipboard.writeText(document.getElementById('bibtex').textContent).then(function () {
+        btn.textContent = 'Copied';
+        setTimeout(function () { btn.textContent = 'Copy'; }, 1500);
+      });
+    }
+  </script>
 </body>
 </html>
